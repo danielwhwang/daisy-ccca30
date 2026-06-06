@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Meet Daisy — What She Can Do</title>
+<style>
+  :root{
+    --bg:#0f1115;
+    --bg2:#151821;
+    --card:#191c26;
+    --card2:#1f2331;
+    --line:#2a2f3d;
+    --text:#e9ecf2;
+    --muted:#9aa3b5;
+    --gold:#f5c451;
+    --gold2:#ffd97a;
+    --accent:#7c9cff;
+    --green:#5fd39a;
+    --pink:#ff8fb3;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* HERO */
+  header.hero{
+    position:relative;
+    overflow:hidden;
+    padding:90px 0 70px;
+    background:
+      radial-gradient(900px 500px at 80% -10%, rgba(245,196,81,.18), transparent 60%),
+      radial-gradient(700px 500px at 0% 0%, rgba(124,156,255,.16), transparent 55%),
+      linear-gradient(180deg,#11131a,#0f1115);
+    border-bottom:1px solid var(--line);
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;letter-spacing:.3px;
+    color:var(--gold2);
+    background:rgba(245,196,81,.1);
+    border:1px solid rgba(245,196,81,.28);
+    padding:7px 14px;border-radius:999px;margin-bottom:24px;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  .hero h1{
+    font-size:clamp(38px,6vw,68px);
+    line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin-bottom:18px;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(120deg,var(--gold),var(--gold2) 60%,var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:680px}
+
+  /* STATS */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+    margin-top:48px;
+  }
+  .stat{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 18px;
+  }
+  .stat .num{font-size:30px;font-weight:800;color:var(--gold2);letter-spacing:-1px}
+  .stat .lab{font-size:13px;color:var(--muted);margin-top:2px}
+
+  /* SECTIONS */
+  section{padding:62px 0}
+  .sec-head{margin-bottom:34px}
+  .sec-head .kicker{
+    font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--gold);margin-bottom:10px;
+  }
+  .sec-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.6px}
+  .sec-head p{color:var(--muted);margin-top:8px;max-width:640px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    transition:transform .18s ease,border-color .18s ease,background .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(245,196,81,.35);background:var(--card2)}
+  .card .ico{font-size:26px;margin-bottom:14px;display:block}
+  .card h3{font-size:18px;font-weight:700;margin-bottom:7px}
+  .card p{font-size:14.5px;color:var(--muted)}
+
+  /* SCHEDULE TIMELINE */
+  .schedule{display:grid;gap:10px}
+  .slot{
+    display:grid;grid-template-columns:160px 1fr;gap:18px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 20px;
+  }
+  .slot:hover{border-color:rgba(124,156,255,.4)}
+  .slot .when{
+    font-weight:700;color:var(--gold2);font-size:14px;
+    display:flex;align-items:center;gap:9px;
+  }
+  .slot .when .pill{
+    font-size:11px;font-weight:700;color:var(--bg);background:var(--gold);
+    padding:2px 8px;border-radius:6px;letter-spacing:.3px;white-space:nowrap;
+  }
+  .slot .what h4{font-size:15.5px;font-weight:700;margin-bottom:2px}
+  .slot .what p{font-size:13.5px;color:var(--muted)}
+
+  /* CHANNELS / pills row */
+  .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .chan{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--line);
+    padding:9px 15px;border-radius:999px;font-size:14px;font-weight:600;
+  }
+
+  /* CALLOUT */
+  .callout{
+    background:linear-gradient(135deg,rgba(245,196,81,.1),rgba(124,156,255,.08));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 26px;margin-top:8px;
+  }
+  .callout h3{font-size:18px;margin-bottom:8px}
+  .callout p{color:var(--muted);font-size:14.5px}
+  .callout code{background:#0c0e13;border:1px solid var(--line);padding:1px 7px;border-radius:6px;color:var(--gold2);font-size:13px}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:40px 0 60px;color:var(--muted);font-size:13.5px;text-align:center;
+    background:#0c0e13;
+  }
+  footer .made{color:var(--gold2);font-weight:600}
+
+  @media(max-width:880px){
+    .grid,.grid.two{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:560px){
+    .grid,.grid.two,.stats{grid-template-columns:1fr}
+    .slot{grid-template-columns:1fr;gap:8px}
+    .hero{padding:64px 0 50px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span> Live 24/7 on the Mac Mini · reachable on Telegram</span>
+    <h1>Meet <span class="accent">Daisy</span>,<br>your personal chief of staff.</h1>
+    <p class="lead">Daisy is an always-on AI assistant who lives on your Mac Mini and talks to you through Telegram. She manages your tasks and calendar, keeps an eye on your email and messages, watches for travel deals, runs your weekly rhythm, and quietly keeps herself online — so you don't have to think about any of it.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="num">18+</div><div class="lab">Scheduled routines running for you</div></div>
+      <div class="stat"><div class="num">6</div><div class="lab">Connected tools &amp; data sources</div></div>
+      <div class="stat"><div class="num">4</div><div class="lab">Messaging channels she works across</div></div>
+      <div class="stat"><div class="num">2</div><div class="lab">Memory systems (working + deep)</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- CONNECTED TOOLS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">The Foundation</div>
+      <h2>Tools she's plugged into</h2>
+      <p>These are always available. Just ask in plain language — "what's on today?", "add a task", "any free time Thursday?" — and she handles it.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="ico">✅</span><h3>Todoist</h3><p>Full read &amp; write. Adds, updates, reschedules, completes, and finds tasks. Knows your filters and your Big Three rhythm.</p></div>
+      <div class="card"><span class="ico">📅</span><h3>Google Calendar</h3><p>Checks your schedule, finds open time, creates and moves events — and respects your color coding (work, personal, church).</p></div>
+      <div class="card"><span class="ico">📧</span><h3>Gmail</h3><p>Reads and summarizes your inbox, surfaces what needs a reply, and can open PDF attachments. Read-only — never sends without your OK.</p></div>
+      <div class="card"><span class="ico">🧠</span><h3>Open Brain</h3><p>Your deep, searchable memory. She saves preferences, decisions, and history here and pulls from it when context matters.</p></div>
+      <div class="card"><span class="ico">🌤️</span><h3>Weather</h3><p>Live conditions and 14-day forecasts for Tigard — folded into your morning briefing and trip planning.</p></div>
+      <div class="card"><span class="ico">🔎</span><h3>Web Search</h3><p>Searches and reads the live web for research, deals, and answers when she needs facts beyond what she already knows.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DAILY RHYTHM / AUTOMATIONS -->
+<section style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Your Weekly Rhythm</div>
+      <h2>Things she sends you on schedule</h2>
+      <p>These fire automatically and land in Telegram — no prompting needed. The whole point: you stop having to remember to check.</p>
+    </div>
+    <div class="schedule">
+
+      <div class="slot">
+        <div class="when"><span class="pill">DAILY 7:00 AM</span></div>
+        <div class="what"><h4>☀️ Morning Briefing</h4><p>Today's calendar, tasks, weather, and last night's Oura sleep &amp; recovery — your whole day in one message, with the real date stamped so it's never stale.</p></div>
+      </div>
+
+      <div class="slot">
+        <div class="when"><span class="pill">SUN–THU 4:00 PM</span></div>
+        <div class="what"><h4>🎯 Big Three</h4><p>Asks you to name the three things that matter tomorrow, then turns your reply into tasks — keeping the next day intentional.</p></div>
+      </div>
+
+      <div class="slot">
+        <div class="when"><span class="pill">SUN 2:30 PM</span></div>
+        <div class="what"><h4>📡 On Your Radar</h4><p>4–6 forward-looking bullets on blind spots for the week ahead — what's coming that you might not be thinking about yet.</p></div>
+      </div>
+
+      <div class="slot">
+        <div class="when"><span class="pill">SUN 5:00 PM</span></div>
+        <div class="what"><h4>🔭 Weekly Review</h4><p>A conversation-aware look back at the week — reads your sessions and tasks, then delivers a styled report to Google Drive and Telegram.</p></div>
+      </div>
+
+      <div class="slot">
+        <div class="when"><span class="pill">MONTHLY</span></div>
+        <div class="what"><h4>📈 Monthly Review</h4><p>The forest to the weekly's trees — patterns and trajectory across the whole month, last Sunday of each month.</p></div>
+      </div>
+
+      <div class="slot">
+        <div class="when"><span class="pill">DAILY 7:05 AM</span></div>
+        <div class="what"><h4>📨 Inbound Sweep</h4><p>Pulls recent texts and emails into one name-resolved, triaged view so nothing important slips through the cracks.</p></div>
+      </div>
+
+      <div class="slot">
+        <div class="when"><span class="pill">TUE 8:00 PM</span></div>
+        <div class="what"><h4>🌅 Wednesday Prep</h4><p>A heads-up the night before your packed Wednesday mornings — does the bedtime/wake math around your huddle and gym.</p></div>
+      </div>
+
+      <div class="slot">
+        <div class="when"><span class="pill">WED &amp; MON</span></div>
+        <div class="what"><h4>📖 Practice-Guide Watcher</h4><p>Tracks your church's weekly practice guide and flags it for you, auto-following the series as it changes.</p></div>
+      </div>
+
+      <div class="slot">
+        <div class="when"><span class="pill">THU &amp; SAT</span></div>
+        <div class="what"><h4>🏠 Community-Group Hosting</h4><p>Drafts the Thursday host message, runs a Saturday host-check, and nudges about the weekly group announcement — drafting outreach for your approval.</p></div>
+      </div>
+
+      <div class="slot">
+        <div class="when"><span class="pill">2× DAILY</span></div>
+        <div class="what"><h4>✈️ Award Flight Watcher</h4><p>Scans for business-class award space you can actually book with Chase UR / Amex MR points, twice a day, with price &amp; seat trend history.</p></div>
+      </div>
+
+      <div class="slot">
+        <div class="when"><span class="pill">THU 7:30 AM</span></div>
+        <div class="what"><h4>📊 Claude Usage Tracker</h4><p>A weekly summary of your AI usage — the data that settled "keep the plan vs. downgrade."</p></div>
+      </div>
+
+      <div class="slot">
+        <div class="when"><span class="pill">FRI 7:30 AM</span></div>
+        <div class="what"><h4>🧹 Gmail Cleanup</h4><p>Surfaces newsletters and noise worth unsubscribing from, keeping the inbox lean.</p></div>
+      </div>
+
+      <div class="slot">
+        <div class="when"><span class="pill">MONTHLY</span></div>
+        <div class="what"><h4>🧳 Trip Debrief</h4><p>A monthly check-in on upcoming and recent travel so trips get planned and remembered, not rushed.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNICATION -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Reach &amp; Outreach</div>
+      <h2>Channels she works across</h2>
+      <p>Daisy doesn't just live in Telegram — she can read and (with your approval) send across your other channels too.</p>
+    </div>
+    <div class="grid two">
+      <div class="card"><span class="ico">💬</span><h3>Telegram — home base</h3><p>Your primary line to her. Quick chat, full requests, and a lightweight emoji layer: 👍 to send a draft, ✍️ to save something to memory, 🔥 to flag a win, 👀 as instant "seen."</p></div>
+      <div class="card"><span class="ico">📱</span><h3>iMessage</h3><p>Sends and reads scoped iMessages to a small approved list — used for your weekly host coordination. Always drafts first, sends only on your explicit OK.</p></div>
+      <div class="card"><span class="ico">👥</span><h3>GroupMe</h3><p>Posts the community-group host announcement on your behalf and checks whether it's gone out — again, only after you approve the draft.</p></div>
+      <div class="card"><span class="ico">📎</span><h3>Email actions</h3><p>Searches your mail, downloads and reads attachments, and drafts replies for your review. Nothing leaves the outbox without a yes.</p></div>
+    </div>
+    <div class="callout" style="margin-top:18px">
+      <h3>🛡️ Draft-first, always</h3>
+      <p>Anything that goes <em>out</em> to another person — email, text, GroupMe post — is shown to you as a draft first and sent only after you approve it. Reversible things (tasks, calendar, memory) she just does and tells you. It's a tiered system, with a simple rule: if it can't be undone, she asks first.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THINKING / REVIEWS -->
+<section style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Beyond Tasks</div>
+      <h2>A thinking partner, not just a doer</h2>
+      <p>Some of the most valuable things she does are about stepping back, not just checking boxes.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="ico">🔍</span><h3>Recon look-back</h3><p>Reviews the last 30 days across your sessions to surface open loops, dropped threads, and avoidance patterns — the backward-looking complement to On Your Radar.</p></div>
+      <div class="card"><span class="ico">🧭</span><h3>Counsel mode</h3><p>A mentor / chief-of-staff mode for live decisions and hard conversations — asks questions and does the due diligence before offering a recommendation.</p></div>
+      <div class="card"><span class="ico">💤</span><h3>Health awareness</h3><p>Pulls your Oura sleep and recovery into the morning briefing and tracks the trend across the monthly review.</p></div>
+      <div class="card"><span class="ico">📄</span><h3>Produces real deliverables</h3><p>Writes documents, drafts, itineraries, and reports — and saves them straight to a Google Drive folder that syncs to all your devices.</p></div>
+      <div class="card"><span class="ico">🌐</span><h3>Publishes web pages</h3><p>Turns content into clean, shareable, phone-friendly web pages (like this one) — interactive itineraries, checklists, reference docs.</p></div>
+      <div class="card"><span class="ico">🗂️</span><h3>Two kinds of memory</h3><p>A fast working memory that loads at every wake-up so she knows the current state — plus Open Brain, the deep archive she searches on demand.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RELIABILITY -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Quietly Reliable</div>
+      <h2>She keeps herself online</h2>
+      <p>A good assistant you never have to babysit. These run in the background so Daisy stays healthy without you lifting a finger.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="ico">🔄</span><h3>Connection monitor</h3><p>Checks her Telegram link every 5 minutes and auto-restarts if it drops — so she's never silently offline.</p></div>
+      <div class="card"><span class="ico">🩺</span><h3>Health &amp; auth checks</h3><p>Hourly health checks and regular auth verification catch login or token issues before they become a problem.</p></div>
+      <div class="card"><span class="ico">🌙</span><h3>Nightly refresh + backup</h3><p>Restarts cleanly at 3 AM and backs herself up to Drive every night, so a fresh, recoverable Daisy greets you each morning.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="made">Daisy · your personal AI chief of staff</p>
+    <p style="margin-top:6px">Running on the Mac Mini · reachable anytime on Telegram · this page is unlisted</p>
+  </div>
+</footer>
+
+</body>
+</html>
